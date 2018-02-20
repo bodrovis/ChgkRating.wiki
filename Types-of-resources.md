@@ -1,14 +1,27 @@
 Resources represent objects returned by the API. For example, there is a resource called `Team` or `Tournaments` which are pretty self-explanatory. There are two types of resources listed below.
 
+## Model
+
+Object representing a single entity: for instance, a player or a team. It has a handful of attributes and may also respond to various interface methods. For example:
+
+```ruby
+team = client.team 1 # Fetch team with an ID of 1
+team.name # Get the team's name. That's a simple getter method
+team.recap(10) # Get team's recap (roster) at season 10. This is an interface method that returns another collection
+```
+
 ## Collection
 
 An array-like or a hash-like object that can be iterated over using the `each` method as usual. Individual elements may be accessed with the `[]` notation. Other methods provided by the [Enumerable](https://ruby-doc.org/core-2.4.1/Enumerable.html) module are available as well, except for `to_a` and `to_h` which have some caveats (check the [Objects' attributes and raw objects](#objects-attributes-and-raw-objects) to learn more). Some collections may also have additional methods, like `tournament_id` or `season_id`.
 
-## Model
+So, for example, `Players` is a collection that contains a bunch of `Player` models. `Teams` is also a collection, whereas `Team` is a model. Note, that sometimes models inside a collection may lack some information:
 
-Object representing a single entity: for instance, a player or a team. It has a handful of attributes and may also respond to various interface methods. 
+```ruby
+players = client.players
+players.first.comment # Returns `nil` as information is not provided by the API
+```
 
-So, for example, `Players` is a collection that contains a bunch of `Player` models. `Teams` is also a collection, whereas `Team` is a model.
+Unfortunately, this is how API works. Still, there is a workaround to this problem: [eager loading](https://github.com/bodrovis/ChgkRating/wiki/Lazy-and-eager-loading).
 
 ## Objects' attributes and raw objects
 
