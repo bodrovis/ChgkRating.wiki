@@ -1,1 +1,1 @@
-Welcome to the ChgkRating wiki!
+Welcome to the ChgkRating wiki! Here you may find additional, more detailed explanations of various concepts not provided in the Readme.
