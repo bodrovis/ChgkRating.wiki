@@ -21,7 +21,7 @@ players = client.players
 players.first.comment # Returns `nil` as information is not provided by the API
 ```
 
-Unfortunately, this is how API works. Still, there is a workaround to this problem: [eager loading](https://github.com/bodrovis/ChgkRating/wiki/Lazy-and-eager-loading).
+Unfortunately, this is how API works. Still, there is a workaround to this problem: [eager loading](https://github.com/bodrovis/ChgkRating/wiki/Lazy-and-eager-loading#eager-loading).
 
 ## Objects' attributes and raw objects
 
